@@ -126,12 +126,7 @@ function sendMessage() {
     "bot"
   );
 }
-document.getElementById("sendButton").addEventListener("click", () => {
-  const test = new SpeechSynthesisUtterance("Bonjour, je suis KRAKEN.");
-  test.lang = "fr-FR";
-  test.volume = 1;
-  window.speechSynthesis.speak(test);
-});
+
 document.getElementById("sendButton").onclick = sendMessage;
 
 input.addEventListener("keydown", event => {
