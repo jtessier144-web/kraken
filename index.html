@@ -141,7 +141,7 @@ document.getElementById("voiceButton").onclick = () => {
                       window.webkitSpeechRecognition;
 
   if (!Recognition) {
-    addMessage("La reconnaissance vocale n'est pas disponible dans ce navigateur.", "bot");
+    addMessage("Reconnaissance vocale indisponible.", "bot");
     return;
   }
 
@@ -158,21 +158,23 @@ document.getElementById("voiceButton").onclick = () => {
 
   recognition.onresult = event => {
     const spokenText = event.results[0][0].transcript;
-
     input.value = spokenText;
-    addMessage("Tu as dit : " + spokenText, "user");
     sendMessage();
   };
 
   recognition.onerror = event => {
-    addMessage("Erreur de reconnaissance vocale : " + event.error, "bot");
+    addMessage("Erreur micro : " + event.error, "bot");
   };
 
   recognition.onend = () => {
-    console.log("Écoute terminée.");
+    console.log("Micro prêt pour une nouvelle écoute.");
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (error) {
+    addMessage("Impossible de démarrer le micro. Réessaie.", "bot");
+  }
 };
 document.getElementById("memoryButton").onclick = () => {
   const count = typeof KRAKEN !== "undefined"
