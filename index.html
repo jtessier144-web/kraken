@@ -138,7 +138,11 @@ async function sendMessage() {
     const reply = data.reply || "Je n'ai pas réussi à répondre.";
     messages.lastChild.textContent = reply;
 
-    KRAKEN.speak(reply);
+  try {
+  KRAKEN.speak(reply);
+} catch (voiceError) {
+  console.error("Erreur vocale :", voiceError);
+}
 
   } catch (error) {
     messages.lastChild.textContent =
