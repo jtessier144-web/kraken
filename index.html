@@ -146,14 +146,34 @@ document.getElementById("voiceButton").onclick = () => {
   }
 
   const recognition = new Recognition();
+
   recognition.lang = "fr-FR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    addMessage("Je t'écoute...", "bot");
+  };
+
   recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
+    const spokenText = event.results[0][0].transcript;
+
+    input.value = spokenText;
+    addMessage("Tu as dit : " + spokenText, "user");
     sendMessage();
   };
+
+  recognition.onerror = event => {
+    addMessage("Erreur de reconnaissance vocale : " + event.error, "bot");
+  };
+
+  recognition.onend = () => {
+    console.log("Écoute terminée.");
+  };
+
   recognition.start();
 };
-
 document.getElementById("memoryButton").onclick = () => {
   const count = typeof KRAKEN !== "undefined"
     ? KRAKEN.memory.length
