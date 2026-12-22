@@ -121,10 +121,13 @@ function sendMessage() {
     KRAKEN.remember(text);
   }
 
-  addMessage(
-    "J'ai bien reçu ton message. Mon interface fonctionne, mais mon modèle d'intelligence artificielle doit encore être connecté.",
-    "bot"
-  );
+  const reply = "J'ai bien reçu ton message. Mon intelligence artificielle doit encore être connectée.";
+
+  addMessage(reply, "bot");
+
+  if (typeof KRAKEN !== "undefined") {
+    KRAKEN.speak(reply);
+  }
 }
 
 document.getElementById("sendButton").onclick = sendMessage;
