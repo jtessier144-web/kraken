@@ -110,23 +110,39 @@ function addMessage(text, type) {
   }
 }
 
-function sendMessage() {
+async function sendMessage() {
   const text = input.value.trim();
   if (!text) return;
 
   addMessage(text, "user");
   input.value = "";
 
-  if (typeof KRAKEN !== "undefined") {
-    KRAKEN.remember(text);
-  }
+  KRAKEN.remember(text);
 
-  const reply = "J'ai bien reçu ton message. Mon intelligence artificielle doit encore être connectée.";
+  addMessage("KRAKEN réfléchit...", "bot");
 
-  addMessage(reply, "bot");
+  try {
+    const response = await fetch(
+      "https://kraken.jtessier144.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: text })
+      }
+    );
 
-  if (typeof KRAKEN !== "undefined") {
+    const data = await response.json();
+
+    const reply = data.reply || "Je n'ai pas réussi à répondre.";
+    messages.lastChild.textContent = reply;
+
     KRAKEN.speak(reply);
+
+  } catch (error) {
+    messages.lastChild.textContent =
+      "Connexion impossible avec mon cerveau Gemini.";
   }
 }
 
