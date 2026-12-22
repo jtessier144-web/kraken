@@ -142,11 +142,10 @@ async function sendMessage() {
 
   } catch (error) {
     messages.lastChild.textContent =
-      "Connexion impossible avec mon cerveau Gemini.";
+      "Erreur détaillée : " + error.message;
+    console.error("Erreur KRAKEN :", error);
   }
 }
-
-document.getElementById("sendButton").onclick = sendMessage;
 
 input.addEventListener("keydown", event => {
   if (event.key === "Enter") sendMessage();
