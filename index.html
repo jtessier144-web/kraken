@@ -2,185 +2,322 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b16">
-<title>KRAKEN — Personal AI</title>
-<style>
-:root {
-  --bg:#090b16;
-  --panel:#111629;
-  --line:#252d46;
-  --purple:#9875ff;
-  --cyan:#55d9e8;
-  --text:#f4f3ff;
-  --muted:#929bb5;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 50% -20%,#30215b 0%,transparent 55%),
-    var(--bg);
-  font-family:system-ui,-apple-system,sans-serif;
-}
-header {
-  height:76px;
-  padding:0 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  background:#090b16d9;
-}
-.brand {display:flex;align-items:center;gap:12px}
-.orb {
-  width:40px;height:40px;border-radius:14px;
-  background:linear-gradient(135deg,var(--purple),var(--cyan));
-  box-shadow:0 0 25px #9875ff55;
-  display:grid;place-items:center;
-  color:#090b16;font-size:20px;font-weight:900;
-}
-.logo {font-size:20px;font-weight:850;letter-spacing:3px}
-.sublogo {font-size:10px;color:var(--muted);letter-spacing:2px}
-.status {
-  font-size:10px;color:var(--cyan);
-  border:1px solid #55d9e844;
-  padding:8px 10px;border-radius:30px;
-}
-main {max-width:780px;margin:auto;padding:24px 16px}
-.welcome {padding:14px 4px 20px}
-.eyebrow {
-  color:var(--cyan);font-size:11px;
-  letter-spacing:3px;font-weight:700;
-}
-h1 {font-size:28px;margin:9px 0}
-.welcome p {color:var(--muted);font-size:14px;margin:0}
-.panel {
-  background:#111629cc;
-  border:1px solid var(--line);
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:0 20px 70px #0005;
-}
-.panel-head {
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 17px;border-bottom:1px solid var(--line);
-  font-size:12px;color:var(--muted);
-}
-.live {color:var(--cyan)}
-#messages {
-  height:48vh;min-height:300px;max-height:570px;
-  overflow-y:auto;padding:16px;
-  display:flex;flex-direction:column;gap:13px;
-}
-.message {
-  max-width:88%;padding:13px 15px;
-  border-radius:17px;font-size:14px;
-  line-height:1.55;white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-.bot {
-  align-self:flex-start;background:#1a2138;
-  border:1px solid #303a59;border-bottom-left-radius:5px;
-}
-.user {
-  align-self:flex-end;
-  background:linear-gradient(135deg,#7252d8,#5140a8);
-  border-bottom-right-radius:5px;
-}
-.waiting {color:var(--cyan);font-style:italic}
-.composer {padding:14px;border-top:1px solid var(--line)}
-.input-row {display:flex;gap:9px;align-items:center}
-input {
-  min-width:0;flex:1;height:49px;
-  border:1px solid #303a59;border-radius:14px;
-  padding:0 14px;background:#090e1e;
-  color:white;font-size:16px;outline:none;
-}
-input:focus {border-color:var(--purple)}
-button {
-  border:0;border-radius:13px;
-  color:white;font-weight:650;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-#sendButton {
-  height:49px;min-width:52px;
-  background:linear-gradient(135deg,var(--purple),#6651d2);
-  font-size:21px;
-}
-button:disabled {opacity:.45}
-.actions {display:flex;gap:9px;margin-top:12px}
-.tool {
-  flex:1;padding:12px 8px;
-  background:#1b2238;border:1px solid #303a59;
-  font-size:12px;
-}
-.tool:active,#sendButton:active {transform:scale(.97)}
-footer {
-  text-align:center;color:#68718b;
-  font-size:10px;letter-spacing:2px;padding:24px;
-}
-@media(min-width:650px) {
-  main {padding-top:38px}
-  #messages {height:55vh}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KRAKEN">
+  <meta name="description" content="KRAKEN, ton assistante personnelle intelligente.">
+
+  <title>KRAKEN AI</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <style>
+    :root {
+      --bg: #080b14;
+      --panel: #111827;
+      --panel2: #171f31;
+      --purple: #9167ff;
+      --cyan: #45d9ff;
+      --text: #f5f6ff;
+      --muted: #929bb0;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 0%, #20204b 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      padding:
+        env(safe-area-inset-top)
+        16px
+        env(safe-area-inset-bottom);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 19px 3px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 23px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7548ed, #22c9ed);
+      box-shadow: 0 0 25px #8155ef55;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .status {
+      color: #54dfa8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 28px 8px 18px;
+    }
+
+    .orb {
+      width: 104px;
+      height: 104px;
+      margin: auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #b8a2ff, #7045e8 40%, #111a38 72%);
+      box-shadow:
+        0 0 35px #895aff66,
+        0 0 80px #29cfff22;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+      animation: pulse 4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 55px #895affaa, 0 0 100px #29cfff44;
+      }
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 19px 0 7px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .chat {
+      flex: 1;
+      min-height: 260px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 12px 2px 20px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      width: fit-content;
+      max-width: 88%;
+      padding: 13px 15px;
+      margin: 12px 0;
+      border-radius: 17px;
+      line-height: 1.5;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .bot {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+    }
+
+    .user {
+      margin-left: auto;
+      background: linear-gradient(135deg, #7049d8, #4934a5);
+      border-bottom-right-radius: 5px;
+    }
+
+    .composer {
+      position: sticky;
+      bottom: 0;
+      padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--bg) 18%);
+    }
+
+    .input-area {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    #userInput {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 8px;
+      color: white;
+      background: transparent;
+      border: 0;
+      outline: none;
+      font-size: 16px;
+    }
+
+    #userInput::placeholder {
+      color: #778198;
+    }
+
+    .action {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 14px;
+      color: white;
+      background: #252e43;
+      cursor: pointer;
+    }
+
+    #sendButton {
+      background: linear-gradient(135deg, #8758ef, #397de9);
+      font-size: 20px;
+    }
+
+    button:disabled {
+      opacity: .5;
+    }
+
+    .tools {
+      display: flex;
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .tool {
+      flex: 1;
+      padding: 12px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      color: #dce2f5;
+      background: #141c2c;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tool:active, .action:active {
+      transform: scale(.97);
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 0;
+      color: #68738b;
+      font-size: 10px;
+    }
+  </style>
 </head>
+
 <body>
+<div class="app">
 
-<header>
-  <div class="brand">
-    <div class="orb">K</div>
-    <div>
-      <div class="logo">KRAKEN</div>
-      <div class="sublogo">PERSONAL INTELLIGENCE</div>
+  <header>
+    <div class="brand">
+      <div class="logo">K</div>
+      <div>
+        <div class="brand-name">KRAKEN</div>
+        <div class="subtitle">PERSONAL AI ASSISTANT</div>
+      </div>
     </div>
-  </div>
-  <div class="status" id="status">● INTERFACE ACTIVE</div>
-</header>
+    <div class="status" id="status">● PRÊTE</div>
+  </header>
 
-<main>
   <section class="welcome">
-    <div class="eyebrow">SYSTEM INITIALIZED</div>
-    <h1>Bonjour. Je suis KRAKEN.</h1>
-    <p>Ton assistante personnelle. Prête à faire chauffer ses circuits.</p>
+    <div class="orb">K</div>
+    <h1>Salut, me revoilà !</h1>
+    <p>J'ai des circuits à faire chauffer aujourd'hui.</p>
   </section>
 
-  <section class="panel">
-    <div class="panel-head">
-      <span>CONVERSATION PRIVÉE</span>
-      <span class="live" id="connection">● PRÊTE</span>
+  <main class="chat" id="messages">
+    <div class="message bot">
+      Salut ! Je suis KRAKEN.
+
+      Alors, qu'est-ce qu'on prépare aujourd'hui ?
+    </div>
+  </main>
+
+  <section class="composer">
+    <div class="input-area">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Écris-moi quelque chose..."
+        autocomplete="off"
+      >
+      <button class="action" id="voiceButton" aria-label="Parler">🎙</button>
+      <button class="action" id="sendButton" aria-label="Envoyer">➤</button>
     </div>
 
-    <div id="messages" aria-live="polite"></div>
-
-    <div class="composer">
-      <div class="input-row">
-        <input id="userInput" placeholder="Écris à KRAKEN..." autocomplete="off">
-        <button id="sendButton" aria-label="Envoyer">➤</button>
-      </div>
-      <div class="actions">
-        <button class="tool" id="voiceButton">MICROPHONE</button>
-        <button class="tool" id="memoryButton">MÉMOIRE</button>
-        <button class="tool" id="clearButton">EFFACER</button>
-      </div>
+    <div class="tools">
+      <button class="tool" id="memoryButton">🧠 Mémoire</button>
+      <button class="tool" id="clearButton">Effacer la discussion</button>
     </div>
   </section>
-</main>
 
-<footer>KRAKEN AI · SYSTEM VERSION 1.1</footer>
+  <footer>KRAKEN AI · TON ASSISTANTE PERSONNELLE</footer>
+</div>
 
 <script src="app.js"></script>
+
 <script>
+"use strict";
+
 const WORKER_URL = "https://kraken.jtessier144.workers.dev";
+
 const messages = document.getElementById("messages");
 const input = document.getElementById("userInput");
 const sendButton = document.getElementById("sendButton");
-const status = document.getElementById("status");
-const connection = document.getElementById("connection");
+const statusElement = document.getElementById("status");
 
 let conversation = [];
 
@@ -188,93 +325,117 @@ try {
   const saved = JSON.parse(
     localStorage.getItem("kraken_chat_history") || "[]"
   );
-  if (Array.isArray(saved)) conversation = saved;
+
+  if (Array.isArray(saved)) {
+    conversation = saved.slice(-40);
+  }
 } catch (error) {
   conversation = [];
 }
 
 function saveConversation() {
-  conversation = conversation.slice(-40);
-  localStorage.setItem(
-    "kraken_chat_history",
-    JSON.stringify(conversation)
-  );
+  try {
+    localStorage.setItem(
+      "kraken_chat_history",
+      JSON.stringify(conversation.slice(-40))
+    );
+  } catch (error) {
+    console.error("Mémoire locale indisponible", error);
+  }
 }
 
-function addMessage(text, role) {
-  const item = document.createElement("div");
-  item.className = "message " + role;
-  item.textContent = text;
-  messages.appendChild(item);
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
-  return item;
+  return div;
 }
 
 function renderHistory() {
   messages.innerHTML = "";
+
   if (!conversation.length) {
     addMessage(
-      "Salut ! Mes circuits sont prêts. Que veux-tu faire aujourd'hui ?",
+      "Salut ! Mes circuits sont prêts. Envoie-moi ton premier message.",
       "bot"
     );
     return;
   }
+
   conversation.forEach(item => {
-    addMessage(
-      item.text,
-      item.role === "user" ? "user" : "bot"
-    );
+    if (
+      item &&
+      typeof item.text === "string" &&
+      ["user", "model"].includes(item.role)
+    ) {
+      addMessage(
+        item.text,
+        item.role === "user" ? "user" : "bot"
+      );
+    }
   });
 }
 
-function speak(text) {
-  if (typeof KRAKEN !== "undefined" &&
-      typeof KRAKEN.speak === "function") {
+function speakSafely(text) {
+  if (
+    typeof KRAKEN !== "undefined" &&
+    typeof KRAKEN.speak === "function"
+  ) {
     KRAKEN.speak(text);
   }
 }
 
 async function sendMessage() {
   const text = input.value.trim();
+
   if (!text || sendButton.disabled) return;
 
-  const history = conversation.slice(-12);
+  const previousHistory = conversation.slice(-12);
 
   addMessage(text, "user");
+
+  conversation.push({
+    role: "user",
+    text
+  });
+
+  saveConversation();
   input.value = "";
 
-  conversation.push({role:"user", text});
-  saveConversation();
-
   const waiting = addMessage(
-    "J'ai des circuits à faire chauffer...",
+    "Je fais chauffer mes circuits...",
     "bot"
   );
-  waiting.classList.add("waiting");
 
   sendButton.disabled = true;
-  status.textContent = "● CONNEXION";
-  connection.textContent = "● GEMINI EN COURS";
+  statusElement.textContent = "● CONNEXION";
 
   try {
     const response = await fetch(WORKER_URL, {
-      method:"POST",
-      headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({
-        message:text,
-        history:history
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        message: text,
+        history: previousHistory
       })
     });
 
     const raw = await response.text();
+
     let data;
 
     try {
       data = JSON.parse(raw);
     } catch {
       throw new Error(
-        "Réponse non JSON (HTTP " + response.status +
-        ") : " + raw.slice(0,180)
+        "Réponse non JSON (HTTP " +
+        response.status +
+        ") : " +
+        raw.slice(0, 200)
       );
     }
 
@@ -285,31 +446,36 @@ async function sendMessage() {
     }
 
     if (!data.reply) {
-      throw new Error("Réponse Gemini absente.");
+      throw new Error(
+        data.error || "Aucune réponse de KRAKEN."
+      );
     }
 
     const reply = String(data.reply);
-    waiting.classList.remove("waiting");
     waiting.textContent = reply;
 
-    conversation.push({role:"model",text:reply});
+    conversation.push({
+      role: "model",
+      text: reply
+    });
+
     saveConversation();
 
-    if (typeof KRAKEN !== "undefined" &&
-        typeof KRAKEN.remember === "function") {
+    if (
+      typeof KRAKEN !== "undefined" &&
+      typeof KRAKEN.remember === "function"
+    ) {
       KRAKEN.remember(reply);
     }
 
-    speak(reply);
-    status.textContent = "● KRAKEN ACTIVE";
-    connection.textContent = "● CONNECTÉE";
+    speakSafely(reply);
+    statusElement.textContent = "● KRAKEN EN LIGNE";
 
   } catch (error) {
-    waiting.classList.remove("waiting");
-    waiting.textContent = "ERREUR : " + error.message;
-    status.textContent = "● ERREUR";
-    connection.textContent = "● NON CONNECTÉE";
+    waiting.textContent = "Erreur KRAKEN : " + error.message;
+    statusElement.textContent = "● ERREUR";
     console.error(error);
+
   } finally {
     sendButton.disabled = false;
     input.focus();
@@ -319,25 +485,31 @@ async function sendMessage() {
 sendButton.addEventListener("click", sendMessage);
 
 input.addEventListener("keydown", event => {
-  if (event.key === "Enter") sendMessage();
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 
-document.getElementById("voiceButton").onclick = () => {
+document.getElementById("voiceButton").addEventListener("click", () => {
   const Recognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
   if (!Recognition) {
-    addMessage("Reconnaissance vocale indisponible.", "bot");
+    addMessage(
+      "La reconnaissance vocale n'est pas disponible dans ce navigateur.",
+      "bot"
+    );
     return;
   }
 
   const recognition = new Recognition();
   recognition.lang = "fr-FR";
   recognition.continuous = false;
+  recognition.interimResults = false;
 
   recognition.onstart = () => {
-    status.textContent = "● JE T'ÉCOUTE";
+    statusElement.textContent = "● JE T'ÉCOUTE";
   };
 
   recognition.onresult = event => {
@@ -346,34 +518,54 @@ document.getElementById("voiceButton").onclick = () => {
   };
 
   recognition.onerror = event => {
-    addMessage("Erreur microphone : " + event.error, "bot");
+    addMessage("Erreur micro : " + event.error, "bot");
+    statusElement.textContent = "● ERREUR MICRO";
   };
 
   recognition.onend = () => {
-    status.textContent = "● KRAKEN ACTIVE";
+    statusElement.textContent = "● PRÊTE";
   };
 
-  recognition.start();
-};
+  try {
+    recognition.start();
+  } catch (error) {
+    addMessage("Impossible de démarrer le micro.", "bot");
+  }
+});
 
-document.getElementById("memoryButton").onclick = () => {
+document.getElementById("memoryButton").addEventListener("click", () => {
   addMessage(
     "Ma mémoire locale contient " +
     conversation.length +
-    " messages enregistrés sur cet iPhone.",
+    " messages.",
     "bot"
   );
-};
+});
 
-document.getElementById("clearButton").onclick = () => {
-  if (!confirm("Effacer toute la conversation locale ?")) return;
+document.getElementById("clearButton").addEventListener("click", () => {
+  if (!confirm("Effacer toute la conversation enregistrée sur cet iPhone ?")) {
+    return;
+  }
+
   conversation = [];
   saveConversation();
   renderHistory();
-};
+});
 
 renderHistory();
-console.log("KRAKEN INTERFACE READY");
+
+// Préparation du fonctionnement PWA.
+// Le fichier sw.js sera ajouté dans une prochaine étape.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("KRAKEN : service worker enregistré"))
+      .catch(error => console.warn("Service worker :", error));
+  });
+}
+
+console.log("KRAKEN INITIALISÉ");
 </script>
+
 </body>
 </html>
