@@ -1,148 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b14">
-  <title>KRAKEN AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>KRAKEN AI</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      background: #080b14;
-      color: white;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
+body {
+  margin: 0;
+  background: #080b14;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
 
-    header {
-      padding: 20px;
-      border-bottom: 1px solid #252b3a;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+header {
+  padding: 20px;
+  border-bottom: 1px solid #252b3a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      color: #a78bfa;
-      letter-spacing: 2px;
-    }
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
 
-    .status {
-      color: #55d69e;
-      font-size: 12px;
-    }
+.status {
+  color: #55d69e;
+  font-size: 12px;
+}
 
-    main {
-      max-width: 700px;
-      margin: auto;
-      padding: 20px;
-    }
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
+}
 
-    h2 {
-      font-size: 22px;
-    }
+h2 { font-size: 22px; }
 
-    #messages {
-      height: 55vh;
-      min-height: 300px;
-      overflow-y: auto;
-      padding: 12px 0;
-    }
+#messages {
+  height: 55vh;
+  min-height: 280px;
+  overflow-y: auto;
+  padding: 12px 0;
+}
 
-    .message {
-      padding: 13px 16px;
-      margin: 12px 0;
-      border-radius: 14px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
+.message {
+  padding: 13px 16px;
+  margin: 12px 0;
+  border-radius: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
-    .bot {
-      background: #171d2d;
-      border: 1px solid #303952;
-    }
+.bot {
+  background: #171d2d;
+  border: 1px solid #303952;
+}
 
-    .user {
-      background: #49358c;
-      margin-left: 35px;
-    }
+.user {
+  background: #49358c;
+  margin-left: 35px;
+}
 
-    .input-area {
-      display: flex;
-      gap: 8px;
-    }
+.input-area {
+  display: flex;
+  gap: 8px;
+}
 
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid #343b50;
-      background: #151a27;
-      color: white;
-      font-size: 16px;
-    }
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #343b50;
+  background: #151a27;
+  color: white;
+  font-size: 16px;
+}
 
-    button {
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      background: #8056e8;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
+button {
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #8056e8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
 
-    button:disabled {
-      opacity: 0.5;
-    }
+button:disabled {
+  opacity: .5;
+}
 
-    .tools {
-      margin-top: 15px;
-      display: flex;
-      gap: 10px;
-    }
+.tools {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
 
-    .tools button {
-      background: #20283a;
-    }
+.tools button { background: #20283a; }
 
-    footer {
-      text-align: center;
-      color: #777f91;
-      font-size: 12px;
-      padding: 20px;
-    }
-  </style>
+footer {
+  text-align: center;
+  color: #777f91;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="logo">KRAKEN</div>
-  <div class="status">● INTERFACE ONLINE</div>
+  <div class="status" id="status">● INTERFACE EN LIGNE</div>
 </header>
 
 <main>
-
   <h2>Bonjour, je suis KRAKEN.</h2>
-
   <p style="color:#9299aa">
     Ton assistante personnelle.
   </p>
 
   <div id="messages">
     <div class="message bot">
-      Salut ! Mes systèmes sont initialisés.
-      J'ai des circuits à faire chauffer aujourd'hui !
+      Salut ! Mes circuits sont prêts.
+      Envoie-moi ton premier message.
     </div>
   </div>
 
@@ -152,7 +144,6 @@
       placeholder="Écris ton message..."
       autocomplete="off"
     >
-
     <button id="sendButton">➤</button>
   </div>
 
@@ -160,217 +151,181 @@
     <button id="voiceButton">🎙 Parler</button>
     <button id="memoryButton">🧠 Mémoire</button>
   </div>
-
 </main>
 
-<footer>
-  KRAKEN AI — Version 1.0
-</footer>
+<footer>KRAKEN AI — Version 1.0</footer>
 
 <script src="app.js"></script>
 
 <script>
-"use strict";
-
-// CONNEXION AU WORKER CLOUDFLARE
 const WORKER_URL =
   "https://kraken.jtessier144.workers.dev";
 
-// ÉLÉMENTS DE L'INTERFACE
 const messages = document.getElementById("messages");
 const input = document.getElementById("userInput");
 const sendButton = document.getElementById("sendButton");
-const voiceButton = document.getElementById("voiceButton");
+const statusElement = document.getElementById("status");
 
-// AFFICHER UN MESSAGE
+let conversation = [];
+
+try {
+  conversation = JSON.parse(
+    localStorage.getItem("kraken_chat_history") || "[]"
+  );
+
+  if (!Array.isArray(conversation)) {
+    conversation = [];
+  }
+} catch (error) {
+  conversation = [];
+}
+
+function saveConversation() {
+  try {
+    localStorage.setItem(
+      "kraken_chat_history",
+      JSON.stringify(conversation.slice(-40))
+    );
+  } catch (error) {
+    console.error("Mémoire locale indisponible :", error);
+  }
+}
+
 function addMessage(text, type) {
   const div = document.createElement("div");
-
   div.className = "message " + type;
   div.textContent = text;
-
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
-
   return div;
 }
 
-// FAIRE PARLER KRAKEN
 function speakSafely(text) {
-  try {
-    if (
-      typeof KRAKEN !== "undefined" &&
-      typeof KRAKEN.speak === "function"
-    ) {
-      KRAKEN.speak(text);
-    }
-  } catch (error) {
-    console.error("Erreur vocale :", error);
+  if (
+    typeof KRAKEN !== "undefined" &&
+    typeof KRAKEN.speak === "function"
+  ) {
+    KRAKEN.speak(text);
   }
 }
 
-// ENVOYER UN MESSAGE À GEMINI
 async function sendMessage() {
   const text = input.value.trim();
-  if (!text) return;
+
+  if (!text || sendButton.disabled) return;
+
+  const previousHistory = conversation.slice(-12);
 
   addMessage(text, "user");
   input.value = "";
 
-  KRAKEN.remember(text);
-
-  const history = KRAKEN.memory.slice(-12).map(item => ({
+  conversation.push({
     role: "user",
-    text: item.message
-  }));
+    text: text
+  });
 
-  addMessage("Je fais chauffer mes circuits...", "bot");
+  saveConversation();
 
-  try {
-    const response = await fetch(
-      "https://kraken.jtessier144.workers.dev",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          message: text,
-          history: history
-        })
-      }
-    );
-
-    const raw = await response.text();
-
-    let data;
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error("Réponse non JSON : " + raw.slice(0, 200));
-    }
-
-    if (!response.ok) {
-      throw new Error(data.error || "Erreur HTTP " + response.status);
-    }
-
-    const reply = data.reply || "Je n'ai pas reçu de réponse.";
-
-    messages.lastChild.textContent = reply;
-
-    KRAKEN.remember(reply);
-    KRAKEN.speak(reply);
-
-  } catch (error) {
-    messages.lastChild.textContent =
-      "Erreur KRAKEN : " + error.message;
-  }
-}
-
-  addMessage(text, "user");
-  input.value = "";
-
-  try {
-    if (
-      typeof KRAKEN !== "undefined" &&
-      typeof KRAKEN.remember === "function"
-    ) {
-      KRAKEN.remember(text);
-    }
-  } catch (error) {
-    console.error("Erreur mémoire :", error);
-  }
-
-  const thinking = addMessage(
-    "KRAKEN réfléchit...",
+  const waiting = addMessage(
+    "Je fais chauffer mes circuits...",
     "bot"
   );
 
   sendButton.disabled = true;
+  statusElement.textContent = "● CONNEXION EN COURS";
 
   try {
-
     const response = await fetch(WORKER_URL, {
       method: "POST",
-
       headers: {
         "Content-Type": "application/json"
       },
-
       body: JSON.stringify({
-        message: text
+        message: text,
+        history: previousHistory
       })
     });
+
+    const raw = await response.text();
 
     let data;
 
     try {
-      data = await response.json();
+      data = JSON.parse(raw);
     } catch (error) {
       throw new Error(
-        "Le serveur a renvoyé une réponse illisible."
+        "Réponse non JSON (HTTP " +
+        response.status +
+        ") : " +
+        raw.slice(0, 250)
       );
     }
 
     if (!response.ok) {
       throw new Error(
-        data.details ||
         data.error ||
+        data.message ||
         "Erreur HTTP " + response.status
       );
     }
 
     if (!data.reply) {
       throw new Error(
-        "Gemini n'a renvoyé aucune réponse."
+        data.error || "Le Worker n'a pas renvoyé de réponse."
       );
     }
 
-    thinking.textContent = data.reply;
+    const reply = String(data.reply);
 
-    speakSafely(data.reply);
+    waiting.textContent = reply;
+
+    conversation.push({
+      role: "model",
+      text: reply
+    });
+
+    saveConversation();
+
+    if (
+      typeof KRAKEN !== "undefined" &&
+      typeof KRAKEN.remember === "function"
+    ) {
+      KRAKEN.remember(reply);
+    }
+
+    speakSafely(reply);
+
+    statusElement.textContent = "● KRAKEN EN LIGNE";
 
   } catch (error) {
+    waiting.textContent =
+      "Erreur KRAKEN : " + error.message;
+
+    statusElement.textContent = "● ERREUR DE CONNEXION";
 
     console.error("Erreur KRAKEN :", error);
-
-    thinking.textContent =
-      "Erreur détaillée : " +
-      (error.message || "Erreur inconnue.");
-
   } finally {
-
     sendButton.disabled = false;
     input.focus();
-
   }
 }
 
-// BOUTON ENVOYER
-sendButton.addEventListener(
-  "click",
-  sendMessage
-);
+sendButton.addEventListener("click", sendMessage);
 
-// TOUCHE ENTRÉE
 input.addEventListener("keydown", event => {
-
   if (event.key === "Enter") {
     sendMessage();
   }
-
 });
 
-// RECONNAISSANCE VOCALE
-voiceButton.addEventListener("click", () => {
-
+document.getElementById("voiceButton").onclick = () => {
   const Recognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
   if (!Recognition) {
     addMessage(
-      "La reconnaissance vocale n'est pas disponible.",
+      "La reconnaissance vocale n'est pas disponible dans ce navigateur.",
       "bot"
     );
     return;
@@ -381,76 +336,49 @@ voiceButton.addEventListener("click", () => {
   recognition.lang = "fr-FR";
   recognition.continuous = false;
   recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
 
   recognition.onstart = () => {
-    addMessage("Je t'écoute...", "bot");
-    voiceButton.disabled = true;
+    statusElement.textContent = "● JE T'ÉCOUTE";
   };
 
   recognition.onresult = event => {
-
-    const spokenText =
+    input.value =
       event.results[0][0].transcript;
 
-    input.value = spokenText;
-
     sendMessage();
-
   };
 
   recognition.onerror = event => {
-
     addMessage(
       "Erreur micro : " + event.error,
       "bot"
     );
-
   };
 
   recognition.onend = () => {
-    voiceButton.disabled = false;
+    statusElement.textContent = "● KRAKEN EN LIGNE";
   };
 
   try {
     recognition.start();
   } catch (error) {
-
-    voiceButton.disabled = false;
-
     addMessage(
-      "Impossible de démarrer le micro : " +
-      error.message,
+      "Impossible de démarrer le micro : " + error.message,
       "bot"
     );
-
   }
+};
 
-});
-
-// AFFICHER LA MÉMOIRE
-document.getElementById("memoryButton")
-  .addEventListener("click", () => {
-
-    let count = 0;
-
-    try {
-      if (typeof KRAKEN !== "undefined") {
-        count = KRAKEN.memory.length;
-      }
-    } catch (error) {
-      console.error(error);
-    }
-
-    addMessage(
-      "Souvenirs enregistrés localement : " + count,
-      "bot"
-    );
-
-  });
+document.getElementById("memoryButton").onclick = () => {
+  addMessage(
+    "Conversations conservées sur cet iPhone : " +
+    conversation.length +
+    " messages.",
+    "bot"
+  );
+};
 
 console.log("KRAKEN INTERFACE INITIALIZED");
-
 </script>
 
 </body>
